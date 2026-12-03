@@ -1,0 +1,13 @@
+[Unit]
+Description=Gunicorn instance untuk menjalankan aplikasi chatbot
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/chatbot-kanata
+Environment="PATH=/opt/chatbot-kanata/venv/bin"
+ExecStart=/opt/chatbot-kanata/venv/bin/gunicorn --workers 3 --bind unix:app.sock -m 007 wsgi:app
+
+[Install]
+WantedBy=multi-user.target
